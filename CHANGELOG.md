@@ -4,6 +4,24 @@ All notable changes to this project will be documented in this file.
 
 > **0.x** — We stay on 0.x because the upstream whatsmeow library is pre-1.0. Breaking changes are signaled by minor version bumps (`0.5 → 0.6`). Pin your version if stability matters.
 
+## [0.7.0-goberna.7.2] - 2026-12-24
+
+### Fixed (en español — el arreglo es de upstream, traído solo)
+
+Sale de `0.7.0-goberna.7.1` (lo que corre en Hermes) con **un solo cambio de código**.
+
+`pairCode()` contestaba siempre `info query returned status 400: bad-request`: el binario se
+presentaba a WhatsApp como `"Chrome"`, y WhatsApp exige `Navegador (Sistema)`. Ahora es
+`"Chrome (Linux)"`, el mismo arreglo de upstream (`ef085e8`, #31; reportado en #42).
+
+- Solo lo usa la vinculación **por código**. La vinculación por QR, las sesiones ya vinculadas,
+  el envío y la recepción no leen ese nombre.
+- `go.mod` no cambia: whatsmeow sigue en `a238105` (20-jul-2026).
+- `vinculacion_test.go` se pone rojo si el nombre vuelve a quedar sin el sistema.
+- Binario linux-x64 de la raíz compilado con `golang:1.26.3`, la misma versión de goberna.7.1.
+  Comprobado: los textos del binario difieren solo en `Chrome (Linux)`, y las dependencias y
+  opciones de compilación (`go version -m`) son iguales.
+
 ## [0.7.0-goberna.7.1] - 2026-10-23
 
 ### Fixed (en español — el arreglo es de upstream, la subida es de Goberna)

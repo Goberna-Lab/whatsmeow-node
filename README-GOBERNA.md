@@ -162,16 +162,21 @@ encuentra solo: no hace falta `binaryPath` ni variable de entorno.
 
 ## Cómo se reconstruye
 
+> ⚠️ **Con `golang:1.26.3`, no con otra.** Es la versión con la que se compiló el binario de
+> `0.7.0-goberna.7.1` (`go version -m whatsmeow-node`). Con esa versión, compilar el mismo código
+> da el mismo programa: comprobado el 24-dic-2026, coincide la huella del contenido del build ID
+> y solo cambia la huella de las entradas. Con otra versión de Go el programa cambia entero.
+
 ```bash
 # El binario (no hace falta tener Go instalado)
 docker run --rm -v "$PWD":/src -v "$PWD/.gocache":/go/pkg/mod -w /src -e CGO_ENABLED=0 \
-  golang:1.25 go build -buildvcs=false -trimpath -ldflags=-s -o /src/whatsmeow-node ./cmd/whatsmeow-node
+  golang:1.26.3 go build -buildvcs=false -trimpath -ldflags=-s -o /src/whatsmeow-node ./cmd/whatsmeow-node
 
 # El paquete JS
 cd ts && npm install && npm run build
 
 # Las pruebas
-docker run --rm -v "$PWD":/src -w /src golang:1.25 go test -buildvcs=false ./...
+docker run --rm -v "$PWD":/src -w /src golang:1.26.3 go test -buildvcs=false ./...
 cd ts && npm test
 ```
 

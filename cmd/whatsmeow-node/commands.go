@@ -199,6 +199,12 @@ func (a *App) cmdGetQRChannel(cmd Command) {
 	}()
 }
 
+// nombreDeVinculacion es como se presenta el dispositivo al vincular por código.
+// WhatsApp exige el formato `Navegador (Sistema)` y contesta 400 bad-request si no
+// lo trae: con "Chrome" a secas, pairCode no funcionó nunca (upstream #42, arreglado
+// en ef085e8). La vinculación por QR no usa este nombre.
+const nombreDeVinculacion = "Chrome (Linux)"
+
 // cmdPairCode pairs via phone number (alternative to QR). Call after connect().
 // Maps to: client.PairPhone()
 func (a *App) cmdPairCode(cmd Command) {
@@ -214,7 +220,7 @@ func (a *App) cmdPairCode(cmd Command) {
 		return
 	}
 
-	code, err := client.PairPhone(a.ctx, args.Phone, true, whatsmeow.PairClientChrome, "Chrome")
+	code, err := client.PairPhone(a.ctx, args.Phone, true, whatsmeow.PairClientChrome, nombreDeVinculacion)
 	if err != nil {
 		sendError(cmd.ID, err.Error(), "ERR_PAIR")
 		return
